@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="リーディング第6問">
+<title>共通テスト 第6問トレーナー</title>
+<style>
+  :root{
+    --bg:#0f1419; --surface:#1a212b; --surface2:#232c38; --border:#2e3a48;
+    --text:#e8edf2; --text2:#9aa7b4; --text3:#6b7787;
+    --accent:#5eb3f5;
+    --ok:#56c08d; --ok-bg:rgba(86,192,141,0.14);
+    --ng:#e87d6b; --ng-bg:rgba(232,125,107,0.14);
+    --warn:#e0b04a; --warn-bg:rgba(224,176,74,0.14);
+    --r:10px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+  .wrap{max-width:680px;margin:0 auto;padding:1rem 1rem 3rem}
+  header{padding:1rem 0 .5rem}
+  h1{font-size:18px;font-weight:600;margin:0}
+  .sub{font-size:12.5px;color:var(--text2);margin:2px 0 0}
+  .topbar{display:flex;align-items:center;gap:8px;margin:1rem 0;flex-wrap:wrap}
+  .timer{font-variant-numeric:tabular-nums;font-size:22px;font-weight:600;letter-spacing:.5px}
+  .timer.low{color:var(--ng)}
+  .pill{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:6px 12px;font-size:12.5px;color:var(--text2)}
+  .pill b{color:var(--text);font-weight:600;margin-left:5px}
+  button{font-family:inherit;font-size:14px;border:1px solid var(--border);border-radius:var(--r);background:var(--surface);color:var(--text);padding:9px 14px;cursor:pointer;transition:.12s}
+  button:hover{background:var(--surface2)}
+  button:active{transform:scale(.98)}
+  button.primary{background:var(--accent);color:#0a1018;border-color:var(--accent);font-weight:600}
+  button.primary:hover{filter:brightness(1.08)}
+  button:disabled{opacity:.5;cursor:default}
+  .passage{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.2rem;margin-bottom:1rem;font-size:15px;white-space:pre-wrap}
+  .passage .ptitle{font-weight:600;font-size:12px;color:var(--accent);margin-bottom:.6rem;letter-spacing:.4px}
+  .q{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.2rem;margin-bottom:1rem}
+  .q .stem{font-weight:600;font-size:15px;margin:0 0 .8rem}
+  .q .qnum{color:var(--accent);font-weight:700;margin-right:6px}
+  .opts{display:grid;gap:8px}
+  .opt{text-align:left;padding:11px 14px;line-height:1.5;border:1px solid var(--border);border-radius:var(--r);background:var(--surface2);color:var(--text);cursor:pointer;display:flex;gap:9px;align-items:flex-start;width:100%}
+  .opt .mk{color:var(--text3);font-weight:600;flex-shrink:0}
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.wrong{border-color:var(--ng);background:var(--ng-bg)}
+  .opt:disabled{cursor:default}
+  .exp{margin-top:.8rem;background:var(--surface2);border-radius:var(--r);padding:.8rem .9rem;font-size:13px;line-height:1.7;display:none}
+  .exp .res{font-weight:600;margin-bottom:.3rem}
+  .exp .res.ok{color:var(--ok)} .exp .res.ng{color:var(--ng)}
+  .traptag{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:1px 7px;font-size:11.5px;margin:2px 4px 2px 0}
+  .study{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.2rem;margin-bottom:1rem}
+  .study h3{font-size:13.5px;margin:1rem 0 .5rem;color:var(--accent)}
+  .study h3:first-child{margin-top:0}
+  .vrow{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:13.5px}
+  .vrow:last-child{border-bottom:none}
+  .vrow .t{font-weight:600}
+  .vrow .m{color:var(--text2)}
+  .vrow .n{color:var(--text3);font-size:12.5px;margin-top:2px}
+  .lvtag{font-size:11px;border-radius:5px;padding:1px 6px;margin-left:6px}
+  .lv1{background:rgba(94,179,245,.15);color:var(--accent)}
+  .lv2{background:rgba(224,176,74,.15);color:var(--warn)}
+  .nav{display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap}
+  .hidden{display:none}
+  .score{display:flex;gap:18px;justify-content:center;margin:1.5rem 0}
+  .score .it{text-align:center}
+  .score .it .l{font-size:12px;color:var(--text2);margin:0}
+  .score .it .v{font-size:20px;font-weight:600;margin:2px 0 0}
+  .foot{text-align:center;margin-top:1.5rem}
+  .foot button{font-size:12px;color:var(--text3)}
+  .weakbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:1rem;font-size:13px;display:none}
+  .weakbox h3{font-size:14px;margin:0 0 .5rem;color:var(--warn)}
+  .barrow{display:flex;align-items:center;gap:8px;margin:.35rem 0}
+  .barrow .lbl{font-size:12px;color:var(--text2);flex:1}
+  .barrow .ct{font-variant-numeric:tabular-nums;color:var(--text);width:20px;text-align:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>共通テスト 第6問トレーナー</h1>
+    <p class="sub">精読・推論・事実/意見の区別を、制限時間とひっかけ分析つきで</p>
+  </header>
+  <div class="topbar">
+    <span class="timer" id="timer">10:00</span>
+    <button id="startBtn" class="primary">タイマー開始</button>
+    <span class="pill">セット<b id="setLabel">1 / 2</b></span>
+    <button id="weakBtn" style="margin-left:auto">弱点分析</button>
+  </div>
+  <div class="weakbox" id="weakBox">
+    <h3>ひっかけパターン別 誤答記録</h3>
+    <div id="weakContent"></div>
+  </div>
+  <div class="passage" id="passage"></div>
+  <div id="questions"></div>
+  <div class="study hidden" id="study"></div>
+  <div class="nav">
+    <button id="reviewBtn" class="hidden">解説・語彙構文を見る</button>
+    <button id="prevSetBtn" class="hidden">← 前のセット</button>
+    <button id="nextSetBtn" class="primary hidden">次のセットへ →</button>
+  </div>
+  <div class="score">
+    <div class="it"><p class="l">正解</p><p class="v" id="score">0</p></div>
+    <div class="it"><p class="l">解答数</p><p class="v" id="total">0</p></div>
+    <div class="it"><p class="l">正答率</p><p class="v" id="rate">—</p></div>
+  </div>
+  <div class="foot"><button id="resetBtn">進捗をリセットする</button></div>
+</div>
+<script>
+const TRAP_PATTERNS={1:"語句一致のワナ",2:"言い過ぎ・極端表現",3:"一部正解・一部誤り",4:"本文にない情報",5:"因果のすり替え",6:"時系列の混同",7:"数値の混同",8:"事実/意見のすり替え",9:"主体のすり替え",10:"範囲のすり替え"};
+const MARKS=["①","②","③","④","⑤"];
+const SET6_PROBLEMS=[{"id": "r6-001", "title": "The Hidden Cost of Fast Fashion", "timeLimit": 600, "passage": "You are preparing a presentation for your English class about the environmental impact of clothing. You have found the following article.\n\nThe Hidden Cost of Fast Fashion\n\n\"Fast fashion\" refers to inexpensive clothing produced rapidly to follow the latest trends. Over the past two decades, it has transformed how people shop. A shirt that once took months to move from design to store shelf can now appear within weeks, and at a fraction of the former price. For many shoppers, this seems like good news. However, researchers warn that the true cost of these cheap garments is paid elsewhere.\n\nOne major concern is waste. Because fast-fashion items are cheap, people tend to treat them as disposable. A 2022 survey of shoppers in several countries found that the average garment is now worn only seven times before being thrown away — far fewer than the thirty-plus times typical a generation ago. Most discarded clothing is neither reused nor recycled; instead, it ends up in landfills, where synthetic fibres may take centuries to break down.\n\nWater use is another problem that is often overlooked. Producing a single cotton T-shirt can require around 2,700 litres of water — roughly what one person drinks in two and a half years. Dyeing fabric adds further strain, and in some regions textile factories have been linked to the pollution of local rivers.\n\nSome companies have begun to respond. A number of brands now offer repair services, encouraging customers to mend rather than replace. Others have introduced \"take-back\" programmes, collecting used garments to be recycled into new fibres. Critics argue, though, that such efforts remain small compared with the scale of production. As one analyst put it, \"The most sustainable garment is the one you already own.\"\n\nWhat can ordinary shoppers do? Experts suggest buying fewer but higher-quality items, choosing natural fibres where possible, and keeping clothes in use longer. None of these steps alone will solve the problem, but together they may slow a system that has grown faster than the planet can comfortably support.", "questions": [{"stem": "According to the article, why do people tend to throw away fast-fashion clothing quickly?", "options": ["Because the low price makes them treat it as disposable.", "Because synthetic fibres break down within a few weeks.", "Because repair services are too expensive for most shoppers.", "Because natural fibres wear out after about seven uses."], "answer": 0, "optTraps": [[], [5], [4], [1, 4]], "explain": "本文は「安いから使い捨て同然に扱う(treat them as disposable)」と明示。②は『synthetic fibres が数週間で分解』が本文と逆(数百年)で因果すり替え(⑤)。③は本文にない(④)。④は本文の数字 seven を流用した語句一致(①)で、natural fibres が7回で擦り切れるとは未記載(④)。"}, {"stem": "One <b>fact</b> stated in the article is that", "options": ["a cotton T-shirt's production can use about 2,700 litres of water.", "the most sustainable garment is the one you already own.", "shoppers should buy fewer but higher-quality items.", "take-back programmes are the best solution to the problem."], "answer": 0, "optTraps": [[], [8], [8], [8, 2]], "explain": "fact=数値・記録で検証できるもの。①は水使用量=事実。②はアナリストの主観的評価=意見(⑧)。③は should を含む提案=意見(⑧)。④は best solution(最上級評価)=意見かつ言い過ぎ(⑧・②)。設問が fact / opinion どちらを問うか最初に確認。"}, {"stem": "What can be inferred about the average garment described in the survey?", "options": ["People keep clothes for a shorter time than they did a generation ago.", "Every shopper now wears each garment exactly seven times.", "Recycling has completely replaced landfills for old clothing.", "Cotton garments are always thrown away faster than synthetic ones."], "answer": 0, "optTraps": [[], [2], [2], [2, 4]], "explain": "本文「今は7回、昔は30回以上」から必然的に言えるのは『昔より短期間で手放す』。②は every/exactly が言い過ぎ(平均7回≠全員が正確に7回、②)。③は completely replaced が極端で本文と逆(②)。④は always と cotton/synthetic の比較が本文にない(②・④)。"}], "vocab_basic": [{"t": "refer to A", "m": "Aを指す/表す", "n": "\"Fast fashion\" refers to ... 定義文の頻出表現。"}, {"t": "a fraction of ~", "m": "~のごくわずか", "n": "at a fraction of the former price。"}, {"t": "disposable", "m": "使い捨ての", "n": "treat them as disposable。環境系頻出。"}, {"t": "break down", "m": "分解する(自動詞)", "n": "fibres may take centuries to break down。"}, {"t": "end up in ~", "m": "結局~に行き着く", "n": "it ends up in landfills。"}, {"t": "mend rather than replace", "m": "交換せず修理する", "n": "rather than = ~よりむしろ。"}], "vocab_adv": [{"t": "be linked to ~", "m": "~と関連づけられる", "n": "因果を断定せず関連を示す。"}, {"t": "overlooked", "m": "見落とされた", "n": "a problem that is often overlooked。"}], "grammar": [{"g": "関係代名詞 that(主語の後置修飾)", "p": "A shirt that once took months ... can now appear within weeks", "e": "that節が長い主語を修飾。骨格は A can appear。長い主語に惑わされず動詞を探す。", "lv": "共通テスト"}, {"g": "neither A nor B", "p": "is neither reused nor recycled", "e": "AもBも~ない。", "lv": "共通テスト"}, {"g": "報告動詞 warn that S V", "p": "researchers warn that the true cost is paid elsewhere", "e": "warn/argue/suggest that S V。第6問頻出。", "lv": "共通テスト"}, {"g": "部分否定 None of ~ alone", "p": "None of these steps alone will solve the problem", "e": "『どれも単独では~ない』。alone が範囲を限定。", "lv": "英検準1級・難関大"}]}, {"id": "r6-002", "title": "The Useful Art of Forgetting", "timeLimit": 720, "passage": "You are preparing a presentation for your science class about how memory works. You have found the following article.\n\nThe Useful Art of Forgetting\n\nWe tend to think of forgetting as a flaw — a sign that the brain has failed to do its job. Lost names, misplaced keys, and half-remembered facts can certainly be frustrating. Yet a growing number of scientists argue that forgetting is not a weakness at all. On the contrary, it may be one of the brain's most valuable abilities.\n\nConsider how much information reaches us every day. Faced with thousands of sights, sounds, and sensations each waking hour, the brain cannot possibly preserve them all. If it stored every detail it received, it would soon be buried under useless information, unable to tell what matters from what does not. Forgetting, in this view, is not a malfunction but a filter. By letting go of the trivial, the mind keeps room for what is worth remembering.\n\nExperiments support this idea. In one well-known study from the nineteenth century, the psychologist Hermann Ebbinghaus measured how quickly newly learned material slipped away. He found that without review, much of what we learn fades within a day or two — a pattern now known as the \"forgetting curve.\" Later researchers showed, however, that this loss is not random. Memories that are used, connected to others, or felt to be important tend to last, while isolated details fade first. It is this selective fading, not pure decay, that allows the brain to strengthen the connections that truly count.\n\nThat said, forgetting is not always helpful. There are situations where it causes real harm — a student blanking during an exam, or a patient losing precious memories to illness. Some researchers therefore caution against praising forgetting too freely, pointing out that the line between healthy filtering and damaging loss is not always clear. The challenge, they suggest, is not to forget more or less, but to forget the right things.\n\nFor learners, the practical lesson is encouraging. Because forgetting is natural, struggling to recall something is not a sign of failure; it is part of how memory is built. Reviewing material at spaced intervals, and testing yourself rather than simply rereading, takes advantage of the way the brain works. Only by allowing some forgetting, and then fighting to recover what was lost, do we form memories strong enough to last.", "questions": [{"stem": "According to the article, why do some scientists describe forgetting as valuable?", "options": ["It lets the brain filter out trivial information and keep room for what matters.", "Because the brain stores every detail it receives during the day.", "Because forgetting helps patients recover memories lost to illness.", "Because the forgetting curve shows that reviewing is unnecessary."], "answer": 0, "optTraps": [[], [1, 5], [4], [1, 5]], "explain": "本文は『ささいなものを手放し、覚える価値のあるものに余地を残す』(filter の比喩)。②は『脳は全てを保存できない』と逆で語句一致(detail/receive)+因果すり替え(①・⑤)。③は本文と逆(illnessは harm の例、④)。④は forgetting curve・review を流用しつつ『復習不要』と本文と逆(①・⑤)。"}, {"stem": "One <b>opinion</b> expressed in the article is that", "options": ["the real challenge is to forget the right things, not more or less.", "Ebbinghaus measured how quickly newly learned material faded.", "much of what we learn can fade within a day or two without review.", "memories connected to others tend to last longer than isolated ones."], "answer": 0, "optTraps": [[], [8], [8], [8]], "explain": "opinion=主張・評価。正解は『正しいものを忘れることこそが課題だ』という研究者の提言=意見。②③④は実験・観察に基づく事実(Ebbinghausの測定/忘却の速さ/関連づけが残りやすい知見)で、factをopinionと取り違えさせるワナ(⑧)。"}, {"stem": "What can be inferred about information that is learned but never reviewed?", "options": ["It is likely to be forgotten within a short time.", "It will always be lost completely within a single hour.", "It is stored permanently because the brain filters information.", "Every learner forgets it at exactly the same rate."], "answer": 0, "optTraps": [[], [2], [4, 5], [2, 1]], "explain": "『復習しないと1〜2日で多くが薄れる(forgetting curve)』から言えるのは『短時間で忘れやすい』。②は always/completely/single hour が言い過ぎ(②)。③は『永久保存』が本文と逆+因果すり替え(④・⑤)。④は every/exactly が言い過ぎで rate を流用(②・①)。"}, {"stem": "Which of the following best expresses the main idea of the article?", "options": ["Forgetting is largely a useful process that helps the brain focus on what matters.", "Forgetting is always beneficial and should never be resisted.", "The brain remembers emotional events far better than factual ones.", "The forgetting curve proves that effort spent on review is wasted."], "answer": 0, "optTraps": [[], [2, 10], [4], [1]], "explain": "主旨は『忘却は概ね有用で、重要なものに集中させる仕組み』。②は always/never・should で言い過ぎ&過度の一般化(②・⑩)。第4段落の『常に有益ではない』と矛盾。③は本文にない比較(④)。④は forgetting curve・review を流用した語句一致で本文と逆(①)。"}], "vocab_basic": [{"t": "on the contrary", "m": "それどころか、むしろ", "n": "前文を否定し逆を示す。"}, {"t": "let go of ~", "m": "~を手放す", "n": "By letting go of the trivial。"}, {"t": "tend to V", "m": "~する傾向がある", "n": "Memories ... tend to last。"}, {"t": "take advantage of ~", "m": "~を活用する", "n": "takes advantage of the way the brain works。"}, {"t": "that said", "m": "とはいえ", "n": "逆接で話を転換する定型。"}, {"t": "slip away", "m": "(記憶が)消え去る", "n": "how quickly material slipped away。"}], "vocab_adv": [{"t": "malfunction", "m": "機能不全、誤作動", "n": "not a malfunction but a filter。"}, {"t": "decay (n)", "m": "減衰、衰え", "n": "not pure decay。"}, {"t": "trivial", "m": "ささいな", "n": "letting go of the trivial。"}, {"t": "caution against ~ing", "m": "~しないよう戒める", "n": "caution against praising forgetting。"}, {"t": "selective", "m": "選択的な", "n": "this selective fading。"}], "grammar": [{"g": "分詞構文(過去分詞)", "p": "Faced with thousands of sights ..., the brain cannot ...", "e": "(Being) faced with の Being 省略。『~に直面して』。", "lv": "共通テスト"}, {"g": "仮定法過去", "p": "If it stored every detail ..., it would soon be buried ...", "e": "現在の事実に反する仮定。If S+過去形, S would+原形。", "lv": "共通テスト"}, {"g": "強調構文(It is ~ that)", "p": "It is this selective fading, not pure decay, that allows ...", "e": "強調語句を It is と that ではさむ。", "lv": "共通テスト"}, {"g": "関係副詞 where", "p": "There are situations where it causes real harm", "e": "場所以外に situation/case にも使える where。", "lv": "共通テスト"}, {"g": "倒置(Only+副詞句)", "p": "Only by allowing some forgetting ... do we form memories ...", "e": "Only+副詞句が文頭→主節が疑問文語順に倒置。『~して初めて…』。", "lv": "英検準1級・難関大"}, {"g": "動名詞主語", "p": "Reviewing ..., and testing yourself ..., takes advantage of ...", "e": "動名詞句が主語=単数扱い(takes)。", "lv": "共通テスト"}]}, {"id": "r6-003", "title": "The Return of the Wolves", "timeLimit": 720, "passage": "You are preparing a presentation for your biology class about how a single species can shape an entire landscape. You have found the following article.\n\nThe Return of the Wolves\n\nFor most of the twentieth century, Yellowstone National Park had no wolves. The last packs were hunted out by the 1920s, when wolves were widely seen as dangerous pests that deserved no place in a protected park. At the time, few visitors mourned their loss. Yet the decades that followed revealed how much the park depended on the very predator it had removed.\n\nWithout wolves to hunt them, elk multiplied and grew bold. Herds that had once kept moving now lingered along rivers and streams, grazing freely on young willow and aspen shoots. Year after year, these trees were eaten before they could mature. As the streamside vegetation thinned, the effects spread far beyond the plants themselves. Songbirds lost their nesting sites, and beavers — which rely on willow to survive the winter — nearly disappeared from the park.\n\nIn 1995, after an absence of almost seventy years, thirty-one wolves were brought from Canada and released into Yellowstone. What happened next surprised even the scientists who had argued for their return. As the wolves spread, the elk grew watchful again and avoided the open valleys where they could be easily caught. Freed from constant grazing, willows and aspens shot up along the banks. Within a decade, beavers had come back, and their dams created ponds that sheltered fish, amphibians, and insects. Some researchers even reported that the recovering plants stabilised the soil, so that in places the rivers themselves ran straighter than before.\n\nScientists call such a chain reaction a \"trophic cascade\" — a process in which a change at the top of the food web ripples downward through every level below. The wolves had not simply reduced the number of elk; by changing where the elk dared to go, they had reshaped the land itself. To many, Yellowstone became the clearest proof that top predators are essential to healthy ecosystems.\n\nStill, the story is not as simple as it is often told. Some ecologists caution that the wolves were only one of many forces at work. Drought, the return of bears, and a fall in human hunting all affected the elk during the same years, and it is difficult to know how much of the recovery the wolves alone deserve credit for. The most dramatic versions of the tale, they warn, may promise more than the science can prove. A landscape, after all, is shaped by countless hands, and rarely by a single cause.\n\nWhat is clear is that removing one species had consequences no one predicted, and that returning it set in motion changes no one fully controlled. The wolves of Yellowstone are a reminder that in nature, nothing stands alone — and that the most important connections are often the ones we notice only after they are broken.", "questions": [{"stem": "According to the article, why did beavers nearly disappear from Yellowstone before 1995?", "options": ["Overgrazing by elk destroyed the young willow that beavers needed to survive the winter.", "Wolves hunted the beavers along the park's rivers.", "A drought in those years dried up the park's ponds.", "Beavers had been hunted out alongside the wolves in the 1920s."], "answer": 0, "optTraps": [[], [9, 1], [6, 4], [9, 6]], "explain": "本文は『ビーバーが冬を越すのに頼る willow を、増えすぎた elk が食い尽くした』ため激減と読む。②は wolves/hunt/rivers を流用した語句一致だが、1995年以前に狼はおらず、そもそも狼はビーバーを襲わない=主体のすり替え(⑨・①)。③の drought は回復期(1995年以降)に elk へ影響した要因で、ビーバー激減の原因ではない=時系列+本文にない(⑥・④)。④は1920年代に駆除されたのは wolf でビーバーではない=主体・時系列のすり替え(⑨・⑥)。"}, {"stem": "One <b>fact</b> stated in the article is that", "options": ["thirty-one wolves were released into Yellowstone in 1995 after almost seventy years.", "top predators are essential to healthy ecosystems.", "the most dramatic versions of the story promise more than science can prove.", "Yellowstone is the clearest proof that the wolves alone reshaped the land."], "answer": 0, "optTraps": [[], [8], [8], [8, 2]], "explain": "fact=数値・年・出来事など検証可能なもの。①は『1995年に31頭を放した』という事実。②は『top predator は不可欠』という評価(To many ... essential)=意見(⑧)。③は研究者の主観的警告=意見(⑧)。④は clearest・alone を含む評価で、しかも本文の慎重論(but)と矛盾=意見+言い過ぎ(⑧・②)。設問が fact か opinion かを最初に確認するのが鉄則。"}, {"stem": "What can be inferred about the elk after the wolves returned?", "options": ["They became more cautious and avoided open places where they were easily caught.", "They were completely removed from the park within ten years.", "Every herd left the rivers and never came back.", "Their numbers rose because the new willows gave them more food."], "answer": 0, "optTraps": [[], [2, 7], [2, 10], [5, 4]], "explain": "本文『狼が広がると elk は再び警戒し、捕まりやすい谷を避けた』から、行動が変わり危険な開けた場所を避けたと推論できる。②は completely/ten years が言い過ぎ&数値流用(狼は elk を全滅させていない、②・⑦)。③は every/never の過度の一般化+範囲のすり替え(②・⑩)。④は『willow が増えて elk が増えた』が本文と逆の因果(実際は elk が減り植生が回復)=因果すり替え+本文にない(⑤・④)。"}, {"stem": "Which of the following best expresses the main idea of the article?", "options": ["Removing and restoring one predator revealed how closely an ecosystem's parts are linked, even though the full causes are complex.", "Wolves are the single most important cause of every change in Yellowstone's landscape.", "Yellowstone proves that drought, not predators, controls the number of elk.", "Scientists agree that the wolf story has happened exactly as the science proves."], "answer": 0, "optTraps": [[], [2, 5], [3, 10], [2, 4]], "explain": "主旨は『1種の捕食者の除去と復帰が、生態系の結びつきの深さを示した。ただし原因は複雑』。②は single/every で言い過ぎ&単一原因への因果すり替え(②・⑤)で最終段の慎重論と矛盾。③は drought を『唯一の要因』に格上げする範囲のすり替え+一部正誤(③・⑩)。④は『科学が証明した通りに正確に起きた』が言い過ぎで、研究者が慎重論を述べる本文と矛盾(②・④)。"}], "vocab_basic": [{"t": "hunt out", "m": "狩り尽くす、駆除する", "n": "The last packs were hunted out by the 1920s。"}, {"t": "linger", "m": "とどまる、長居する", "n": "Herds ... now lingered along rivers。"}, {"t": "rely on ~", "m": "~に頼る", "n": "beavers ... rely on willow to survive。"}, {"t": "set in motion", "m": "~を引き起こす、始動させる", "n": "returning it set in motion changes。"}, {"t": "after all", "m": "結局、何といっても", "n": "A landscape, after all, is shaped by countless hands。"}, {"t": "deserve credit for ~", "m": "~の功績に値する", "n": "how much ... the wolves ... deserve credit for。"}, {"t": "stand alone", "m": "単独で存在する", "n": "nothing stands alone。"}], "vocab_adv": [{"t": "predator / prey", "m": "捕食者/獲物", "n": "the very predator it had removed。top predator=頂点捕食者。"}, {"t": "graze", "m": "草を食む", "n": "grazing freely on young willow。"}, {"t": "mourn", "m": "悼む、惜しむ", "n": "few visitors mourned their loss。"}, {"t": "pest", "m": "害獣、害虫", "n": "seen as dangerous pests。"}, {"t": "ripple (v)", "m": "波及する、さざ波のように広がる", "n": "ripples downward through every level。"}, {"t": "stabilise", "m": "安定させる", "n": "the plants stabilised the soil。"}, {"t": "trophic cascade", "m": "栄養段階の連鎖反応(専門語)", "n": "文脈から意味を推測する練習に最適。"}], "grammar": [{"g": "関係代名詞 what(名詞節)", "p": "What happened next surprised even the scientists / What is clear is that ...", "e": "what=the thing(s) which。先行詞を含み、名詞節として主語・目的語になる。『~すること/もの』。", "lv": "共通テスト"}, {"g": "同格の that", "p": "the clearest proof that top predators are essential", "e": "proof/fact/idea+that S V(完全文)で『~という…』。後ろが不完全な関係代名詞の that と区別する。", "lv": "共通テスト"}, {"g": "過去完了(大過去)", "p": "the very predator it had removed", "e": "過去のある時点より前を表す。removed(駆除した)が depended より前の出来事。", "lv": "共通テスト"}, {"g": "接触節(目的格の関係代名詞省略)", "p": "changes no one fully controlled / consequences no one predicted", "e": "名詞+S+V は関係代名詞(which/that)の省略を疑う。changes (which) no one controlled。", "lv": "共通テスト"}, {"g": "so that(結果)", "p": "... stabilised the soil, so that in places the rivers ran straighter", "e": "コンマ+so that で『その結果~』。so+形容詞+that(程度・「とても…なので」)と混同しない。", "lv": "共通テスト"}, {"g": "前置詞+関係代名詞(in which)", "p": "a process in which a change ... ripples downward", "e": "in which=where。先行詞 process を後ろから説明し、節は完全文。", "lv": "英検準1級・難関大"}]}];
+const KEY="reading6_progress_v2";
+let state={score:0,total:0,trapHits:{},answered:{}};
+let setIdx=0,started=false,timeLeft=0,timerId=null;
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){state=Object.assign(state,JSON.parse(r));if(!state.trapHits)state.trapHits={};if(!state.answered)state.answered={}}}catch(e){}}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function fmt(s){const m=Math.floor(s/60),x=s%60;return m+":"+String(x).padStart(2,"0")}
+
+function startTimer(){
+  const p=SET6_PROBLEMS[setIdx];
+  if(!started){timeLeft=p.timeLimit;started=true}
+  document.getElementById('startBtn').textContent="一時停止";
+  clearInterval(timerId);
+  timerId=setInterval(()=>{
+    timeLeft--;
+    const t=document.getElementById('timer');
+    t.textContent=fmt(Math.max(0,timeLeft));
+    t.classList.toggle('low',timeLeft<=60);
+    if(timeLeft<=0){clearInterval(timerId);t.textContent="0:00";const b=document.getElementById('startBtn');b.textContent="時間切れ";b.disabled=true}
+  },1000);
+}
+function toggleTimer(){
+  const b=document.getElementById('startBtn');
+  if(b.textContent==="一時停止"){clearInterval(timerId);b.textContent="再開"}
+  else{startTimer()}
+}
+
+function render(){
+  const p=SET6_PROBLEMS[setIdx];
+  document.getElementById('setLabel').textContent=(setIdx+1)+" / "+SET6_PROBLEMS.length;
+  document.getElementById('timer').textContent=fmt(p.timeLimit);
+  document.getElementById('timer').classList.remove('low');
+  started=false;
+  const sb=document.getElementById('startBtn');sb.textContent="タイマー開始";sb.disabled=false;
+  document.getElementById('passage').innerHTML='<div class="ptitle">PASSAGE</div>'+esc(p.passage);
+  const qc=document.getElementById('questions');qc.innerHTML='';
+  p.questions.forEach((q,qi)=>{
+    const div=document.createElement('div');div.className='q';
+    div.innerHTML='<p class="stem"><span class="qnum">問'+(qi+1)+'</span>'+q.stem+'</p>';
+    const opts=document.createElement('div');opts.className='opts';
+    q.options.forEach((o,oi)=>{
+      const b=document.createElement('button');b.className='opt';
+      b.innerHTML='<span class="mk">'+MARKS[oi]+'</span><span>'+o+'</span>';
+      b.onclick=()=>answer(qi,oi,div,q);
+      opts.appendChild(b);
+    });
+    div.appendChild(opts);
+    const exp=document.createElement('div');exp.className='exp';exp.id='exp-'+qi;
+    div.appendChild(exp);
+    qc.appendChild(div);
+    // 既に解答済みなら復元
+    const ak=p.id+"-"+qi;
+    if(state.answered[ak]!==undefined){showAnswered(qi,state.answered[ak],div,q)}
+  });
+  document.getElementById('study').classList.add('hidden');
+  document.getElementById('reviewBtn').classList.remove('hidden');
+  document.getElementById('prevSetBtn').classList.toggle('hidden',setIdx===0);
+  document.getElementById('nextSetBtn').classList.toggle('hidden',setIdx>=SET6_PROBLEMS.length-1);
+  updateScore();
+}
+
+function trapLine(q){
+  // 全誤答のワナを一覧表示
+  let items=[];
+  q.options.forEach((o,oi)=>{
+    if(oi===q.answer)return;
+    const pats=q.optTraps[oi]||[];
+    if(pats.length){
+      items.push(MARKS[oi]+' '+pats.map(p=>'<span class="traptag">'+TRAP_PATTERNS[p]+'</span>').join(''));
+    }
+  });
+  return items.length?'<div style="margin:.3rem 0">誤答の仕掛け:<br>'+items.join('<br>')+'</div>':'';
+}
+
+function showAnswered(qi,oi,div,q){
+  const btns=div.querySelectorAll('.opt');
+  btns.forEach(b=>b.disabled=true);
+  btns[q.answer].classList.add('correct');
+  if(oi!==q.answer)btns[oi].classList.add('wrong');
+  const exp=document.getElementById('exp-'+qi);
+  const res=oi===q.answer?'<div class="res ok">正解</div>':'<div class="res ng">不正解</div>';
+  exp.innerHTML=res+trapLine(q)+'<div>'+q.explain+'</div>';
+  exp.style.display='block';
+}
+
+function answer(qi,oi,div,q){
+  const p=SET6_PROBLEMS[setIdx];
+  const ak=p.id+"-"+qi;
+  if(state.answered[ak]!==undefined)return;
+  state.answered[ak]=oi;
+  state.total++;
+  if(oi===q.answer){state.score++}
+  else{(q.optTraps[oi]||[]).forEach(pat=>{state.trapHits[pat]=(state.trapHits[pat]||0)+1})}
+  showAnswered(qi,oi,div,q);
+  updateScore();save();
+}
+
+function updateScore(){
+  document.getElementById('score').textContent=state.score;
+  document.getElementById('total').textContent=state.total;
+  document.getElementById('rate').textContent=state.total?Math.round(state.score/state.total*100)+"%":"—";
+}
+
+function showStudy(){
+  const p=SET6_PROBLEMS[setIdx];
+  const s=document.getElementById('study');
+  let h='<h3>重要語彙・熟語(高校標準〜共通テスト)</h3>';
+  p.vocab_basic.forEach(v=>{h+='<div class="vrow"><span class="t">'+v.t+'</span> — <span class="m">'+v.m+'</span><div class="n">'+esc(v.n)+'</div></div>'});
+  h+='<h3>重要語彙・熟語(英検準1級・難関大)</h3>';
+  p.vocab_adv.forEach(v=>{h+='<div class="vrow"><span class="t">'+v.t+'</span> — <span class="m">'+v.m+'</span><div class="n">'+esc(v.n)+'</div></div>'});
+  h+='<h3>構文・文法ポイント</h3>';
+  p.grammar.forEach(x=>{
+    const lvcls=x.lv.indexOf("難関")>=0?'lv2':'lv1';
+    h+='<div class="vrow"><span class="t">'+x.g+'</span><span class="lvtag '+lvcls+'">'+x.lv+'</span><div class="n" style="margin-top:4px">'+esc(x.p)+'</div><div class="n">'+esc(x.e)+'</div></div>';
+  });
+  s.innerHTML=h;s.classList.remove('hidden');
+  s.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function showWeak(){
+  const box=document.getElementById('weakBox');
+  const open=box.style.display==='block';
+  box.style.display=open?'none':'block';
+  if(open)return;
+  const c=document.getElementById('weakContent');
+  const entries=Object.entries(state.trapHits).sort((a,b)=>b[1]-a[1]);
+  if(entries.length===0){c.innerHTML='まだ誤答がありません。解くと、どのひっかけに弱いかがここに集計されます。';return}
+  const max=Math.max(...entries.map(e=>e[1]));
+  c.innerHTML=entries.map(([p,n])=>{
+    const w=Math.round(n/max*100);
+    return '<div class="barrow"><span class="lbl">'+TRAP_PATTERNS[p]+'</span><span style="flex:2;background:var(--surface2);border-radius:6px;overflow:hidden;height:8px"><span style="display:block;height:100%;width:'+w+'%;background:var(--warn)"></span></span><span class="ct">'+n+'</span></div>';
+  }).join('')+'<div style="margin-top:.6rem;color:var(--text3);font-size:12px">最も多いパターンが、最優先で克服すべきワナです。</div>';
+}
+
+function goSet(i){if(i<0||i>=SET6_PROBLEMS.length)return;setIdx=i;clearInterval(timerId);render();window.scrollTo({top:0,behavior:'smooth'})}
+
+document.getElementById('startBtn').onclick=toggleTimer;
+document.getElementById('reviewBtn').onclick=showStudy;
+document.getElementById('weakBtn').onclick=showWeak;
+document.getElementById('nextSetBtn').onclick=()=>goSet(setIdx+1);
+document.getElementById('prevSetBtn').onclick=()=>goSet(setIdx-1);
+document.getElementById('resetBtn').onclick=()=>{
+  if(confirm('進捗(正解数・弱点記録・解答済み)をリセットします。よろしいですか?')){
+    localStorage.removeItem(KEY);
+    state={score:0,total:0,trapHits:{},answered:{}};
+    clearInterval(timerId);setIdx=0;render();
+  }
+};
+load();render();
+</script>
+</body>
+</html>
